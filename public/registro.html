@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Juego</title>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.js"></script>
+</head>
+<body>
+  <!-- Formulario de registro -->
+  <div id="formContainer">
+    <h1>Registro</h1>
+    <form id="formRegistro">
+      <input type="text" name="nombre" placeholder="Nombre" required><br>
+      <input type="email" name="email" placeholder="Email" required><br>
+      <input type="password" name="password" placeholder="Contraseña" required><br>
+      <button type="submit">Registrarse</button>
+    </form>
+  </div>
+
+  <script type="module">
+    import RegistroScene from './scenes/Registro.js';
+    import Login from './scenes/Login.js';
+    import Nivel1 from './scenes/Nivel1.js';
+    import Nivel2 from './scenes/Nivel2.js';
+    import Transicion from './scenes/Transicion.js';
+    import Nivel3 from './scenes/Nivel3.js';
+    import FinJuego from './scenes/FinJuego.js';
+
+    const config = {
+      type: Phaser.AUTO,
+      width: 1340,
+      height: 900,
+      physics: { default: 'arcade' },
+      dom: { createContainer: true }, // importante para elementos HTML sobre Phaser
+      scene: [RegistroScene, Login, Nivel1, Nivel2, Transicion, Nivel3, FinJuego]
+    };
+
+    const game = new Phaser.Game(config);
+
+    // Manejo del formulario HTML
+    const form = document.getElementById('formRegistro');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(form);
+      const data = {
+        nombre: formData.get('nombre'),
+        email: formData.get('email'),
+        password: formData.get('password')
+      };
+
+      try {
+        const response = await fetch('/api/usuarios/registrar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+          // Ocultar formulario y arrancar Nivel1
+          document.getElementById('formContainer').style.display = 'none';
+          game.scene.start('Nivel1'); // arranca la escena de Phaser
+        } else {
+          const text = await response.text();
+          alert(text);
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Error al registrar');
+      }
+    });
+  </script>
+</body>
+</html>
