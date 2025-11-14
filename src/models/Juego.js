@@ -9,12 +9,12 @@ const Progreso = {
     return rows[0];
   },
 
-  async guardarProgreso(idUsuario, nivel) {
+  async guardarProgreso(idUsuario, nivel, mundo) {
     await pool.query(
-      `INSERT INTO progreso (idUsuario, nivelActual)
-       VALUES (?, ?)
+      `INSERT INTO progreso (idUsuario, nivelActual, mundo)
+       VALUES (?, ?, ?)
        ON DUPLICATE KEY UPDATE nivelActual = VALUES(nivelActual)`,
-      [idUsuario, nivel]
+      [idUsuario, nivel, mundo]
     );
   },
 };

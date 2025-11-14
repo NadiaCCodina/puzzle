@@ -5,12 +5,13 @@ const ProgresoController = {
     try {
       const { nivel } = req.body;
       const idUsuario = req.session.usuario?.id;
+      const { mundo } = req.body;
 
       if (!idUsuario) {
         return res.status(401).json({ error: 'No autenticado' });
       }
 
-      await Progreso.guardar(idUsuario, nivel);
+      await Progreso.guardar(idUsuario, nivel, mundo);
       res.json({ ok: true, mensaje: 'Progreso guardado correctamente' });
     } catch (error) {
       console.error('Error guardando progreso:', error);

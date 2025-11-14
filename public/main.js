@@ -10,13 +10,16 @@ import FinJuego from './scenes/FinJuego.js';
 import Registro from './scenes/Registro.js'
 import Menu from "./scenes/Menu.js";
 import MenuInicio from "./scenes/MenuInicio.js";
+import Inicio from "./scenes/Inicio.js";
+
+
 const config = {
   type: Phaser.AUTO,
   width: 1340, 
   height: 900,
   backgroundColor: '#96d2ff',
   physics: { default: 'arcade' },
-  scene: [  Registro,MenuInicio, Nivel1,Nivel2, Nivel3,Nivel4,Transicion, FinJuego,Menu, Nivel5],
+  scene: [  Registro,Inicio,MenuInicio, Nivel1,Nivel2, Nivel3,Nivel4,Transicion, FinJuego,Menu, Nivel5],
 };
 
 new Phaser.Game(config);

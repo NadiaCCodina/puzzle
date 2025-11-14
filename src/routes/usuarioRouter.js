@@ -7,6 +7,6 @@ const UsuarioController = require("../controllers/usuarioController");
 // acciones
 router.post("/registrar", UsuarioController.registrar);
 router.post("/login", UsuarioController.login);
-router.get("/logout", UsuarioController.logout);
+router.post("/logout", UsuarioController.logout);
 
 module.exports = router;

@@ -12,9 +12,8 @@ export default class Nivel4 extends NivelBase {
             { key: 'img28', width: 426, height: 426, scale: 0.23, scaleImagen: 0.25 },
             { key: 'img29', width: 426, height: 426, scale: 0.23, scaleImagen: 0.25 },
             { key: 'img30', width: 426, height: 426, scale: 0.23, scaleImagen: 0.25 },
-
         ], 0.3, 35000, 117);
          this.nivelActual = 4;
-    this.nextSceneKey = 'Final del Juego';
+    this.nextSceneKey = 'Cuaderno Completado';
     }
 }

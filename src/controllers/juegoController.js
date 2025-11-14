@@ -23,11 +23,11 @@ const JuegoController = {
 
   async guardarProgreso(req, res) {
     try {
-      const { nivel } = req.body;
+      const { nivel, mundo } = req.body;
       const usuarioId = req.session.usuario?.id;
       if (!usuarioId) return res.status(401).send("No autenticado");
 
-      await Progreso.guardarProgreso(usuarioId, nivel);
+      await Progreso.guardarProgreso(usuarioId, nivel, mundo);
       res.send({ ok: true });
     } catch (err) {
       console.error("Error guardando progreso:", err);
